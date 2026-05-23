@@ -1,0 +1,84 @@
+{% extends "base.html" %}
+
+{% block title %}Educator Registration Protocol{% endblock %}
+
+{% block content %}
+<section class="py-12 sm:py-20 relative overflow-hidden">
+    <!-- Ambient Orbs -->
+    <div class="absolute -top-20 left-0 w-[400px] h-[400px] bg-neon-cyan/10 rounded-full blur-[100px] pointer-events-none mix-blend-screen"></div>
+
+    <div class="mx-auto max-w-2xl px-4 sm:px-6 relative z-10">
+        
+        <div class="text-center mb-10">
+            <h1 class="text-3xl sm:text-4xl font-heading font-bold text-white mb-3">Educator Registration Protocol</h1>
+            <p class="text-sm text-slate-400 font-light">Input your primary coordinates. Resume and video upload required in dashboard.</p>
+        </div>
+
+        <div class="glass-panel rounded-3xl p-8 sm:p-10 shadow-2xl border-t border-t-neon-cyan/30">
+            
+            <!-- Django Form rendering natively inside Tailwind -->
+            <form method="post" action="{% url 'core:candidate_signup' %}" class="space-y-6">
+                {% csrf_token %}
+                
+                {% if form.non_field_errors %}
+                <div class="rounded-xl border border-neon-pink/30 bg-neon-pink/10 p-4 text-xs font-mono text-neon-pink mb-6 shadow-[0_0_15px_rgba(255,8,68,0.1)]">
+                    <ul class="list-none m-0 p-0">
+                        {% for error in form.non_field_errors %}
+                            <li>› {{ error }}</li>
+                        {% endfor %}
+                    </ul>
+                </div>
+                {% endif %}
+
+                <!-- Form Fields Grid -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-5">
+                    {% for field in form %}
+                        <div class="{% if field.name == 'password' or field.name == 'phone_number' or field.name == 'email' or field.name == 'full_name' or field.name == 'address' %}sm:col-span-2{% endif %}">
+                            <label for="{{ field.id_for_label }}" class="block text-[10px] font-mono text-slate-400 uppercase tracking-widest mb-1.5 flex justify-between">
+                                {{ field.label }}
+                                {% if field.field.required %}<span class="text-neon-cyan">*</span>{% endif %}
+                            </label>
+                            
+                            {{ field }}
+                            
+                            {% if field.help_text %}
+                                <p class="mt-1 text-[9px] font-mono text-slate-500">{{ field.help_text }}</p>
+                            {% endif %}
+                            
+                            {% if field.errors %}
+                                <p class="mt-1 text-[10px] font-mono text-neon-pink">{{ field.errors.0 }}</p>
+                            {% endif %}
+                        </div>
+                    {% endfor %}
+                </div>
+
+                <div class="mt-10 pt-6 border-t border-white/5">
+                    <button type="submit" class="w-full btn-neon py-4 rounded-xl text-sm font-bold flex justify-center items-center gap-2 group shadow-[0_0_20px_rgba(0,242,254,0.15)]">
+                        Initialize Profile Matrix <svg class="h-4 w-4 transition-transform group-hover:translate-x-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+                    </button>
+                    <p class="mt-4 text-center text-[10px] font-mono text-slate-500">
+                        By proceeding, you accept the <a href="#" class="text-neon-cyan hover:underline">Network Guidelines</a> and <a href="#" class="text-neon-cyan hover:underline">Data Protocols</a>.
+                    </p>
+                </div>
+            </form>
+
+        </div>
+        
+        <div class="mt-8 text-center text-xs font-mono text-slate-400">
+            <p>Already integrated into the network? <a href="{% url 'core:login' %}" class="text-white hover:text-neon-cyan transition-colors underline underline-offset-4">Authenticate Here</a></p>
+        </div>
+    </div>
+</section>
+
+<script>
+    // Style django form elements
+    document.addEventListener("DOMContentLoaded", function() {
+        const inputs = document.querySelectorAll('input, select, textarea');
+        inputs.forEach(input => {
+            if (input.type !== 'checkbox' && input.type !== 'radio' && input.type !== 'file') {
+                input.className = 'w-full rounded-xl px-4 py-3 text-sm ai-input font-mono';
+            }
+        });
+    });
+</script>
+{% endblock %}

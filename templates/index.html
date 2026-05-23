@@ -1,0 +1,174 @@
+{% extends "base.html" %}
+
+{% block title %}Neural Recruitment Network{% endblock %}
+
+{% block content %}
+<!-- Hero Section -->
+<section class="relative overflow-hidden min-h-[90vh] flex items-center">
+    <!-- Ambient Background -->
+    <div class="absolute inset-0 overflow-hidden pointer-events-none">
+        <div class="absolute top-1/4 left-1/4 w-96 h-96 bg-neon-cyan/20 rounded-full blur-[120px] mix-blend-screen animate-float"></div>
+        <div class="absolute bottom-1/4 right-1/4 w-[500px] h-[500px] bg-neon-purple/20 rounded-full blur-[150px] mix-blend-screen animate-pulse-slow"></div>
+        <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-full h-full bg-[url('data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNDAiIGhlaWdodD0iNDAiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+PGRlZnM+PHBhdHRlcm4gaWQ9ImdyaWQiIHdpZHRoPSI0MCIgaGVpZ2h0PSI0MCIgcGF0dGVyblVuaXRzPSJ1c2VyU3BhY2VPblVzZSI+PHBhdGggZD0iTTAgNDBoNDBWMEgwem0zOS0zOUgxdjM4aDM4eiIgZmlsbD0icmdiYSgyNTUsIDI1NSwgMjU1LCAwLjAzKSIgZmlsbC1ydWxlPSJldmVub2RkIi8+PC9wYXR0ZXJuPjwvZGVmcz48cmVjdCB3aWR0aD0iMTAwJSIgaGVpZ2h0PSIxMDAlIiBmaWxsPSJ1cmwoI2dyaWQpIi8+PC9zdmc+')] opacity-20 z-0 mask-image:linear-gradient(to_bottom,transparent,black,transparent)"></div>
+    </div>
+    
+    <div class="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 w-full">
+        <div class="max-w-4xl mx-auto text-center space-y-8">
+            <div class="inline-flex items-center gap-2 rounded-full border border-neon-cyan/30 bg-neon-cyan/5 px-4 py-1.5 text-xs font-mono tracking-widest text-neon-cyan backdrop-blur-md">
+                <span class="h-1.5 w-1.5 rounded-full bg-neon-cyan shadow-[0_0_8px_#00f2fe] animate-pulse"></span>
+                SYSTEM ACTIVE // RECRUITMENT ONLINE
+            </div>
+            
+            <h1 class="text-5xl sm:text-7xl font-heading font-bold leading-tight tracking-tight text-white">
+                Next-Gen <span class="text-transparent bg-clip-text bg-gradient-to-r from-neon-cyan to-neon-purple">Teacher</span> Placement
+            </h1>
+            
+            <p class="text-lg sm:text-xl text-slate-400 max-w-2xl mx-auto font-light leading-relaxed">
+                Seamlessly connecting verified educators with elite schools across Karnataka. Zero intermediaries. Pure algorithmic matching and direct video screening.
+            </p>
+            
+            <!-- Action Buttons -->
+            <div class="flex flex-col sm:flex-row gap-5 pt-8 justify-center items-center">
+                <a href="{% url 'core:candidate_signup' %}" class="btn-neon w-full sm:w-auto px-8 py-4 text-sm font-bold rounded-xl flex items-center justify-center gap-2 group">
+                    Initialize Teacher Profile
+                    <svg class="h-4 w-4 transition-transform group-hover:translate-x-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+                </a>
+                <a href="{% url 'core:school_signup' %}" class="btn-outline w-full sm:w-auto px-8 py-4 text-sm font-medium rounded-xl flex items-center justify-center gap-2">
+                    Request School Access
+                </a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- System Metrics (Statistics) -->
+<section id="network" class="relative py-20 z-10 border-y border-white/5 bg-dark-900/50 backdrop-blur-xl">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-8">
+            <div class="text-center p-4 glass-panel rounded-2xl">
+                <p class="text-4xl font-heading font-bold text-white mb-2">500<span class="text-neon-cyan">+</span></p>
+                <p class="text-[10px] font-mono uppercase tracking-widest text-slate-500">Nodes Connected</p>
+            </div>
+            <div class="text-center p-4 glass-panel rounded-2xl relative overflow-hidden">
+                <div class="absolute -top-10 -right-10 w-20 h-20 bg-neon-purple/20 blur-xl rounded-full"></div>
+                <p class="text-4xl font-heading font-bold text-white mb-2">300<span class="text-neon-purple">+</span></p>
+                <p class="text-[10px] font-mono uppercase tracking-widest text-slate-500">Entities Placed</p>
+            </div>
+            <div class="text-center p-4 glass-panel rounded-2xl">
+                <p class="text-4xl font-heading font-bold text-white mb-2">100<span class="text-neon-cyan">%</span></p>
+                <p class="text-[10px] font-mono uppercase tracking-widest text-slate-500">Direct Protocol</p>
+            </div>
+            <div class="text-center p-4 glass-panel rounded-2xl">
+                <p class="text-4xl font-heading font-bold text-white mb-2">24<span class="text-slate-500 text-2xl font-light">h</span></p>
+                <p class="text-[10px] font-mono uppercase tracking-widest text-slate-500">Processing Time</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Dual Interface Architecture -->
+<section class="py-32 relative">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div class="text-center mb-20">
+            <h2 class="text-sm font-mono text-neon-cyan tracking-widest uppercase mb-4">// Interface Architecture</h2>
+            <p class="text-3xl sm:text-4xl font-heading font-bold text-white">Dual-Node Integration</p>
+        </div>
+        
+        <div class="grid lg:grid-cols-2 gap-10">
+            <!-- Candidate Node -->
+            <div class="glass-panel rounded-3xl p-10 relative overflow-hidden group">
+                <div class="absolute top-0 right-0 w-64 h-64 bg-neon-cyan/5 rounded-full blur-3xl group-hover:bg-neon-cyan/10 transition-colors duration-500"></div>
+                
+                <div class="flex h-14 w-14 items-center justify-center rounded-xl bg-dark-800 border border-white/10 text-neon-cyan mb-8">
+                    <svg class="h-6 w-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"/></svg>
+                </div>
+                
+                <h3 class="text-2xl font-heading font-bold text-white mb-4">Educator Terminal</h3>
+                <p class="text-sm text-slate-400 leading-relaxed mb-8 font-light">
+                    Bypass legacy recruitment channels. Upload your verified credentials and a high-fidelity video demonstration to trigger instant matching algorithms with premier institutions.
+                </p>
+                
+                <ul class="space-y-4 font-mono text-xs text-slate-300 mb-10">
+                    <li class="flex items-center gap-3"><span class="text-neon-cyan">›</span> Cryptographic Privacy (Anonymized CVs)</li>
+                    <li class="flex items-center gap-3"><span class="text-neon-cyan">›</span> Automated Interview Routing</li>
+                    <li class="flex items-center gap-3"><span class="text-neon-cyan">›</span> Dynamic Relocation Logistics</li>
+                </ul>
+                
+                <a href="{% url 'core:candidate_signup' %}" class="inline-flex items-center gap-2 text-sm font-bold text-neon-cyan hover:text-white transition-colors group-hover:translate-x-1 duration-300">
+                    Initialize Terminal <svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
+                </a>
+            </div>
+            
+            <!-- School Node -->
+            <div class="glass-panel rounded-3xl p-10 relative overflow-hidden group">
+                <div class="absolute bottom-0 left-0 w-64 h-64 bg-neon-purple/5 rounded-full blur-3xl group-hover:bg-neon-purple/10 transition-colors duration-500"></div>
+                
+                <div class="flex h-14 w-14 items-center justify-center rounded-xl bg-dark-800 border border-white/10 text-neon-purple mb-8">
+                    <svg class="h-6 w-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"/></svg>
+                </div>
+                
+                <h3 class="text-2xl font-heading font-bold text-white mb-4">Institution Matrix</h3>
+                <p class="text-sm text-slate-400 leading-relaxed mb-8 font-light">
+                    Access our verified database. Stream candidate video demonstrations natively in-browser and execute 1-click Google Meet interview protocols.
+                </p>
+                
+                <ul class="space-y-4 font-mono text-xs text-slate-300 mb-10">
+                    <li class="flex items-center gap-3"><span class="text-neon-purple">›</span> Visual Data Streaming (Video CVs)</li>
+                    <li class="flex items-center gap-3"><span class="text-neon-purple">›</span> Handled Logistics & Scheduling</li>
+                    <li class="flex items-center gap-3"><span class="text-neon-purple">›</span> Zero External Recruiter Fees</li>
+                </ul>
+                
+                <a href="{% url 'core:school_signup' %}" class="inline-flex items-center gap-2 text-sm font-bold text-neon-purple hover:text-white transition-colors group-hover:translate-x-1 duration-300">
+                    Access Matrix <svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
+                </a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Flow Logic -->
+<section class="py-24 bg-dark-800/30 border-y border-white/5 relative">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div class="text-center mb-16">
+            <h2 class="text-3xl font-heading font-bold text-white">Execution Sequence</h2>
+        </div>
+        
+        <div class="grid md:grid-cols-3 gap-8 relative">
+            <div class="absolute top-1/2 left-[10%] right-[10%] h-px bg-gradient-to-r from-transparent via-white/20 to-transparent hidden md:block"></div>
+            
+            <div class="relative z-10 glass-panel rounded-2xl p-8 text-center border-t-2 border-t-neon-cyan/50 hover:-translate-y-2 transition-transform duration-300">
+                <div class="w-12 h-12 mx-auto bg-dark-900 border border-neon-cyan/50 rounded-full flex items-center justify-center font-mono text-neon-cyan font-bold mb-6 shadow-[0_0_15px_rgba(0,242,254,0.2)]">01</div>
+                <h3 class="text-white font-bold mb-3">Data Ingestion</h3>
+                <p class="text-xs text-slate-400 font-light leading-relaxed">Candidate uploads credentials and visual data (video demo). System activates profile.</p>
+            </div>
+            
+            <div class="relative z-10 glass-panel rounded-2xl p-8 text-center border-t-2 border-t-neon-purple/50 hover:-translate-y-2 transition-transform duration-300">
+                <div class="w-12 h-12 mx-auto bg-dark-900 border border-neon-purple/50 rounded-full flex items-center justify-center font-mono text-neon-purple font-bold mb-6 shadow-[0_0_15px_rgba(142,45,226,0.2)]">02</div>
+                <h3 class="text-white font-bold mb-3">Sync Protocol</h3>
+                <p class="text-xs text-slate-400 font-light leading-relaxed">Schools query the database, review visual data, and trigger interview routines. Staff generates secure links.</p>
+            </div>
+            
+            <div class="relative z-10 glass-panel rounded-2xl p-8 text-center border-t-2 border-t-white/50 hover:-translate-y-2 transition-transform duration-300">
+                <div class="w-12 h-12 mx-auto bg-dark-900 border border-white/50 rounded-full flex items-center justify-center font-mono text-white font-bold mb-6 shadow-[0_0_15px_rgba(255,255,255,0.1)]">03</div>
+                <h3 class="text-white font-bold mb-3">Placement Finalization</h3>
+                <p class="text-xs text-slate-400 font-light leading-relaxed">Direct transmission of digital Offer Letters. Staff initiates physical relocation logistics.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Final CTA -->
+<section class="py-32 relative overflow-hidden">
+    <div class="absolute inset-0 bg-gradient-to-b from-transparent to-neon-cyan/5 z-0 pointer-events-none"></div>
+    <div class="relative z-10 max-w-4xl mx-auto text-center px-4">
+        <h2 class="text-4xl sm:text-5xl font-heading font-bold text-white mb-6">Initialize Connection</h2>
+        <p class="text-slate-400 mb-10 max-w-xl mx-auto font-light">Join the most advanced educator network in the region. Setup takes less than 3 minutes.</p>
+        
+        <div class="flex flex-col sm:flex-row justify-center gap-4">
+            <a href="{% url 'core:candidate_signup' %}" class="btn-neon px-8 py-4 rounded-xl font-bold text-sm shadow-[0_0_20px_rgba(0,242,254,0.3)]">
+                Boot Educator Profile
+            </a>
+        </div>
+    </div>
+</section>
+{% endblock %}

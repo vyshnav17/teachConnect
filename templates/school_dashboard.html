@@ -1,0 +1,215 @@
+{% extends "base.html" %}
+
+{% block title %}Institution Node Interface{% endblock %}
+
+{% block content %}
+<section class="min-h-screen py-10 sm:py-16 relative overflow-hidden">
+    <!-- Ambient Background -->
+    <div class="absolute top-0 right-0 w-[500px] h-[500px] bg-neon-purple/10 rounded-full blur-[120px] pointer-events-none mix-blend-screen"></div>
+
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 relative z-10">
+        
+        <!-- Header Section -->
+        <div class="flex flex-col md:flex-row md:items-end md:justify-between gap-6 glass-panel rounded-2xl p-6 sm:p-8 mb-10 border-t-neon-purple/30">
+            <div>
+                <span class="inline-flex items-center gap-2 rounded-full border border-neon-purple/20 bg-neon-purple/10 px-3 py-1.5 text-[10px] font-mono tracking-widest text-neon-purple">
+                    <span class="h-1.5 w-1.5 rounded-full bg-neon-purple shadow-[0_0_8px_#8e2de2] animate-pulse"></span>
+                    TERMINAL // INSTITUTION
+                </span>
+                <h1 class="text-3xl font-heading font-bold text-white mt-3">{{ school.school_name }}</h1>
+                <p class="text-xs font-mono text-slate-500 mt-2">
+                    <span class="inline-flex items-center gap-2">
+                        <span class="text-slate-600">Admin:</span>
+                        <span class="text-slate-300">{{ school.contact_person }}</span>
+                    </span>
+                    <span class="inline-flex items-center gap-2 ml-4">
+                        <span class="text-slate-600">Zone:</span>
+                        <span class="text-slate-300">{{ school.location }}</span>
+                    </span>
+                </p>
+            </div>
+            <div class="flex items-center gap-6">
+                <div class="text-right">
+                    <p class="text-[10px] font-mono text-slate-500 uppercase tracking-widest">Entities Indexed</p>
+                    <p class="text-3xl font-heading font-bold text-white">{{ candidates.count }}</p>
+                </div>
+                <a href="mailto:support@teachconnect.in" class="btn-outline px-6 py-3 rounded-xl text-sm font-medium flex items-center gap-2">
+                    <svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+                    Contact Command
+                </a>
+            </div>
+        </div>
+
+        <!-- Filter & Search Panel -->
+        <div class="glass-panel rounded-2xl p-6 sm:p-8 mb-10 border border-white/5">
+            <h2 class="text-sm font-mono tracking-widest text-white uppercase mb-6">// Database Query Parameters</h2>
+            <form method="get" action="{% url 'core:school_dashboard' %}" class="space-y-5">
+                
+                <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
+                    <!-- Name/Contact Search -->
+                    <div class="lg:col-span-2">
+                        <label for="q" class="block text-[10px] font-mono text-slate-500 uppercase tracking-widest mb-2">Identifier (Name)</label>
+                        <input type="text" name="q" id="q" value="{{ search_query }}"
+                               class="ai-input w-full rounded-lg px-4 py-3 text-sm font-mono"
+                               placeholder="Enter query string...">
+                    </div>
+
+                    <!-- Subject Filter -->
+                    <div>
+                        <label for="subject" class="block text-[10px] font-mono text-slate-500 uppercase tracking-widest mb-2">Subject Node</label>
+                        <select name="subject" id="subject" class="ai-input w-full rounded-lg px-4 py-3 text-sm font-mono appearance-none">
+                            <option value="">All Arrays</option>
+                            {% for code, label in subject_choices %}
+                                <option value="{{ code }}" {% if selected_subject == code %}selected{% endif %}>{{ label }}</option>
+                            {% endfor %}
+                        </select>
+                    </div>
+
+                    <!-- Experience Filter -->
+                    <div>
+                        <label for="min_experience" class="block text-[10px] font-mono text-slate-500 uppercase tracking-widest mb-2">Exp Threshold</label>
+                        <input type="number" name="min_experience" id="min_experience" value="{{ selected_min_experience }}" min="0" max="50"
+                               class="ai-input w-full rounded-lg px-4 py-3 text-sm font-mono"
+                               placeholder="Years >= X">
+                    </div>
+                </div>
+
+                <div class="flex justify-end gap-3 pt-2">
+                    <a href="{% url 'core:school_dashboard' %}" class="btn-outline px-6 py-2.5 rounded-lg text-xs font-mono">
+                        Clear Parameters
+                    </a>
+                    <button type="submit" class="bg-white/10 hover:bg-white/20 text-white px-6 py-2.5 rounded-lg text-xs font-mono border border-white/20 transition-colors">
+                        Execute Query
+                    </button>
+                </div>
+            </form>
+        </div>
+
+        <!-- Teacher Listings -->
+        <div>
+            <h2 class="text-sm font-mono tracking-widest text-white uppercase mb-6 flex items-center gap-3">
+                // Retrieved Entities <span class="text-[10px] bg-dark-800 border border-white/10 px-2 py-0.5 rounded text-slate-400">Total: {{ candidates.count }}</span>
+            </h2>
+            
+            {% if candidates %}
+                <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                    {% for candidate in candidates %}
+                        <div class="glass-panel rounded-2xl p-5 shadow-lg border border-white/5 hover:border-white/20 transition-colors duration-300 relative overflow-hidden flex flex-col justify-between group">
+                            
+                            <!-- Top details -->
+                            <div>
+                                <div class="flex items-start justify-between gap-2 mb-4">
+                                    <span class="inline-flex items-center gap-1 rounded bg-dark-800 border border-white/10 px-2 py-1 text-[10px] font-mono text-neon-cyan">
+                                        {{ candidate.get_subject_specialization_display }}
+                                    </span>
+                                </div>
+
+                                <!-- Demo Video Player -->
+                                {% if candidate.demo_video %}
+                                <div class="mb-5 rounded-xl overflow-hidden bg-black border border-white/10 relative group/video">
+                                    <div class="absolute inset-0 border-2 border-transparent group-hover/video:border-neon-cyan/50 transition-colors z-10 pointer-events-none rounded-xl"></div>
+                                    <video class="w-full h-44 object-cover opacity-80 hover:opacity-100 transition-opacity" controls preload="metadata">
+                                        <source src="{{ candidate.demo_video.url }}" type="video/mp4">
+                                    </video>
+                                </div>
+                                {% else %}
+                                <div class="mb-5 h-44 flex flex-col items-center justify-center bg-dark-900 border border-white/5 border-dashed rounded-xl">
+                                    <span class="text-[10px] font-mono text-neon-pink mb-1 animate-pulse">[NO_VISUAL_DATA]</span>
+                                </div>
+                                {% endif %}
+
+                                <h3 class="text-xl font-heading font-bold text-white group-hover:text-neon-cyan transition-colors">{{ candidate.full_name }}</h3>
+                                <p class="text-[10px] font-mono text-slate-500 mt-1">Ingested: {{ candidate.registration_date|date:"F Y" }}</p>
+
+                                <dl class="mt-5 space-y-2 border-t border-white/5 pt-4 text-xs font-mono">
+                                    <div class="flex justify-between items-center">
+                                        <dt class="text-slate-500">Core Training</dt>
+                                        <dd class="text-slate-300">{{ candidate.qualification|default:"Null" }}</dd>
+                                    </div>
+                                    <div class="flex justify-between items-center">
+                                        <dt class="text-slate-500">Cycles</dt>
+                                        <dd class="text-slate-300">{{ candidate.years_of_experience }} Yrs</dd>
+                                    </div>
+                                    <div class="flex justify-between items-center">
+                                        <dt class="text-slate-500">Uptime</dt>
+                                        <dd class="text-slate-300">{{ candidate.age|default:"Null" }} Yrs</dd>
+                                    </div>
+                                    <div class="flex justify-between items-center">
+                                        <dt class="text-slate-500">Data Payload</dt>
+                                        <dd>
+                                            {% if candidate.anonymized_resume %}
+                                                <a href="{{ candidate.anonymized_resume.url }}" download class="text-neon-cyan hover:text-white underline underline-offset-2">Extract_CV</a>
+                                            {% else %}
+                                                <span class="text-neon-pink">Processing</span>
+                                            {% endif %}
+                                        </dd>
+                                    </div>
+                                </dl>
+                            </div>
+
+                            <!-- Action Pipeline & Staff coordination -->
+                            <div class="mt-5 pt-5 border-t border-white/5">
+                                {% if candidate.my_offer %}
+                                    <!-- Placed State -->
+                                    <div class="rounded-lg bg-emerald-900/20 border border-emerald-500/30 p-3 text-center">
+                                        <span class="block text-[11px] font-mono text-emerald-400">Offer Data Transmitted</span>
+                                        <a href="{{ candidate.my_offer.letter_file.url }}" download class="mt-2 inline-block text-[10px] font-mono text-white hover:text-emerald-400 underline">Extract Copy</a>
+                                    </div>
+                                {% elif candidate.my_interview %}
+                                    <!-- Interview Status State -->
+                                    {% if candidate.my_interview.status == 'scheduled' %}
+                                        <!-- Scheduled State -->
+                                        <div class="rounded-lg bg-neon-cyan/5 border border-neon-cyan/20 p-3 space-y-2 mb-3">
+                                            <span class="block text-[11px] font-mono text-neon-cyan">Stream Link Established</span>
+                                            <p class="text-[10px] font-mono text-slate-400">{{ candidate.my_interview.scheduled_time|date:"d M, H:i" }}</p>
+                                            <a href="{{ candidate.my_interview.meeting_link }}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 text-[10px] font-mono text-white hover:text-neon-cyan underline border border-white/10 px-2 py-1 bg-dark-800 rounded">
+                                                CONNECT_STREAM
+                                            </a>
+                                        </div>
+                                        
+                                        <!-- Upload Offer Form -->
+                                        <form action="{% url 'core:upload_offer' candidate.id %}" method="post" enctype="multipart/form-data" class="space-y-2">
+                                            {% csrf_token %}
+                                            <label class="block text-[9px] font-mono text-slate-500 uppercase">Inject Offer Data (PDF)</label>
+                                            <div class="flex items-center gap-2">
+                                                <input type="file" name="letter_file" required class="text-[10px] font-mono text-slate-400 flex-1 file:mr-2 file:py-1 file:px-2 file:rounded file:border-0 file:text-[10px] file:font-mono file:bg-dark-700 file:text-white border border-white/10 rounded">
+                                                <button type="submit" class="bg-white hover:bg-slate-200 text-black px-3 py-1 text-[10px] font-bold rounded">
+                                                    UPLOAD
+                                                </button>
+                                            </div>
+                                        </form>
+                                    {% else %}
+                                        <!-- Requested/Pending Setup State -->
+                                        <div class="rounded-lg bg-dark-900 border border-white/5 p-3 text-center">
+                                            <span class="block text-[11px] font-mono text-slate-300">Handshake Requested</span>
+                                            <p class="text-[9px] font-mono text-slate-500 mt-1">Awaiting link generation from central command.</p>
+                                        </div>
+                                    {% endif %}
+                                {% else %}
+                                    <!-- Request Interview State -->
+                                    <form action="{% url 'core:request_interview' candidate.id %}" method="post">
+                                        {% csrf_token %}
+                                        <button type="submit" class="w-full btn-neon py-2.5 rounded-lg text-xs font-bold text-center flex justify-center items-center gap-2">
+                                            Request Handshake <svg class="h-3 w-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+                                        </button>
+                                    </form>
+                                {% endif %}
+                            </div>
+
+                        </div>
+                    {% endfor %}
+                </div>
+            {% else %}
+                <div class="glass-panel rounded-2xl p-12 text-center border border-white/5 border-dashed">
+                    <div class="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-dark-900 border border-white/10 text-slate-600 mb-4">
+                        <svg class="h-6 w-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+                    </div>
+                    <h3 class="text-base font-mono text-slate-300">Null Output</h3>
+                    <p class="text-[11px] font-mono text-slate-500 mt-2">No entities match the current query parameters.</p>
+                </div>
+            {% endif %}
+        </div>
+
+    </div>
+</section>
+{% endblock %}

@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+
+{% block title %}Terms &amp; Conditions{% endblock %}
+
+{% block content %}
+<article class="mx-auto max-w-3xl px-4 py-16 sm:px-6 prose prose-slate">
+    <h1 class="text-3xl font-bold text-brand-900">Terms &amp; Conditions</h1>
+    <p class="mt-4 text-slate-600 text-sm">Last updated: {% now "F j, Y" %}</p>
+    <div class="mt-8 space-y-6 text-slate-700">
+        <section>
+            <h2 class="text-xl font-semibold text-brand-900">1. Services</h2>
+            <p>Teach Connect provides educational recruitment and placement consultancy services for teaching professionals seeking employment in partner schools across Karnataka.</p>
+        </section>
+        <section>
+            <h2 class="text-xl font-semibold text-brand-900">2. Registration Fee</h2>
+            <p>A non-refundable registration fee of ₹1,000 is required to process your candidature. This fee covers profile verification, interview coordination, and placement support.</p>
+        </section>
+        <section>
+            <h2 class="text-xl font-semibold text-brand-900">3. Placement</h2>
+            <p>Placement is subject to successful completion of the online interview and school approval. Teach Connect does not guarantee placement but commits to facilitating suitable opportunities.</p>
+        </section>
+        <section>
+            <h2 class="text-xl font-semibold text-brand-900">4. Contact</h2>
+            <p>For queries: +91 78998 58991 | Kozhikode, Kerala</p>
+        </section>
+    </div>
+</article>
+{% endblock %}

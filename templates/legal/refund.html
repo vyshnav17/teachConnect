@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+
+{% block title %}Refund Policy{% endblock %}
+
+{% block content %}
+<article class="mx-auto max-w-3xl px-4 py-16 sm:px-6">
+    <h1 class="text-3xl font-bold text-brand-900">Refund Policy</h1>
+    <p class="mt-4 text-slate-600 text-sm">Last updated: {% now "F j, Y" %}</p>
+    <div class="mt-8 space-y-6 text-slate-700">
+        <section>
+            <h2 class="text-xl font-semibold text-brand-900">Registration Fee</h2>
+            <p>The ₹1,000 registration fee is <strong>non-refundable</strong> once payment is successfully processed, as it covers administrative costs, profile verification, and interview scheduling.</p>
+        </section>
+        <section>
+            <h2 class="text-xl font-semibold text-brand-900">Failed Transactions</h2>
+            <p>If payment fails or is debited without confirmation, the amount will be automatically reversed by your bank or payment provider within 5–7 business days. Contact us at +91 78998 58991 if the issue persists.</p>
+        </section>
+        <section>
+            <h2 class="text-xl font-semibold text-brand-900">Duplicate Payments</h2>
+            <p>In case of duplicate charges, email us with your transaction ID within 7 days for a full refund of the duplicate amount.</p>
+        </section>
+        <section>
+            <h2 class="text-xl font-semibold text-brand-900">Contact</h2>
+            <p>Teach Connect | +91 78998 58991 | Kozhikode, Kerala</p>
+        </section>
+    </div>
+</article>
+{% endblock %}

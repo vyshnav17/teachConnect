@@ -1,0 +1,81 @@
+{% extends "base.html" %}
+
+{% block title %}System Authentication{% endblock %}
+
+{% block content %}
+<section class="min-h-[85vh] flex items-center justify-center py-12 px-4 relative overflow-hidden">
+    <!-- Ambient Orbs -->
+    <div class="absolute top-0 right-0 w-[500px] h-[500px] bg-neon-purple/10 rounded-full blur-[100px] mix-blend-screen pointer-events-none"></div>
+    <div class="absolute bottom-0 left-0 w-[400px] h-[400px] bg-neon-cyan/10 rounded-full blur-[120px] mix-blend-screen pointer-events-none"></div>
+
+    <div class="w-full max-w-md relative z-10">
+        <div class="text-center mb-8">
+            <h1 class="text-3xl font-heading font-bold text-white mb-2">Initialize Session</h1>
+            <p class="text-sm text-slate-400 font-light">Enter credentials to access the network.</p>
+        </div>
+
+        <div class="glass-panel rounded-2xl p-8 sm:p-10 shadow-2xl shadow-black/50 border-t border-t-neon-cyan/30">
+            <form method="post" action="{% url 'core:login' %}" class="space-y-6">
+                {% csrf_token %}
+                
+                {% if form.non_field_errors %}
+                <div class="rounded-xl border border-neon-pink/30 bg-neon-pink/10 p-4 text-xs font-mono text-neon-pink shadow-[0_0_15px_rgba(255,8,68,0.1)]">
+                    <ul class="list-none m-0 p-0">
+                        {% for error in form.non_field_errors %}
+                            <li>› {{ error }}</li>
+                        {% endfor %}
+                    </ul>
+                </div>
+                {% endif %}
+
+                <div class="space-y-4">
+                    {% for field in form %}
+                    <div>
+                        <label for="{{ field.id_for_label }}" class="block text-[10px] font-mono text-slate-400 uppercase tracking-widest mb-1.5 flex justify-between">
+                            {{ field.label }}
+                            {% if field.field.required %}<span class="text-neon-cyan">*</span>{% endif %}
+                        </label>
+                        
+                        <!-- Custom styled input rendering -->
+                        <div class="relative">
+                            {{ field }}
+                        </div>
+                        
+                        {% if field.errors %}
+                        <p class="mt-1.5 text-[10px] font-mono text-neon-pink">{{ field.errors.0 }}</p>
+                        {% endif %}
+                    </div>
+                    {% endfor %}
+                </div>
+
+                <div class="pt-2">
+                    <button type="submit" class="w-full btn-neon py-3.5 rounded-xl text-sm font-bold shadow-[0_0_20px_rgba(0,242,254,0.15)] flex justify-center items-center gap-2">
+                        Execute Login <svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 16l-4-4m0 0l4-4m-4 4h14m-5 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h7a3 3 0 013 3v1"/></svg>
+                    </button>
+                </div>
+            </form>
+            
+            <div class="mt-8 pt-6 border-t border-white/5 text-center space-y-3">
+                <p class="text-[11px] font-mono text-slate-500">Unregistered entity?</p>
+                <div class="flex items-center justify-center gap-4 text-xs">
+                    <a href="{% url 'core:candidate_signup' %}" class="text-slate-300 hover:text-neon-cyan transition-colors border-b border-transparent hover:border-neon-cyan pb-0.5">Register Candidate</a>
+                    <span class="text-white/10">|</span>
+                    <a href="{% url 'core:school_signup' %}" class="text-slate-300 hover:text-neon-purple transition-colors border-b border-transparent hover:border-neon-purple pb-0.5">Register School</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<script>
+    // Apply styling to django form inputs dynamically for the deep AI theme
+    document.addEventListener("DOMContentLoaded", function() {
+        const inputs = document.querySelectorAll('input, select, textarea');
+        inputs.forEach(input => {
+            if (input.type !== 'checkbox' && input.type !== 'radio' && input.type !== 'file') {
+                input.className = 'w-full rounded-xl px-4 py-3 text-sm ai-input font-mono';
+            }
+        });
+    });
+</script>
+{% endblock %}
