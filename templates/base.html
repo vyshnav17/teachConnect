@@ -113,7 +113,7 @@
             <div class="flex justify-between items-center h-16">
                 <!-- Logo -->
                 <div class="flex-shrink-0 flex items-center">
-                    <a href="{% url 'core:index' %}" class="flex items-center gap-2 group">
+                    <a href="{% url 'core:home' %}" class="flex items-center gap-2 group">
                         <div class="w-8 h-8 rounded bg-brand-600 text-white flex items-center justify-center font-bold text-lg heading-font">
                             TC
                         </div>
@@ -137,8 +137,8 @@
                             <button type="submit" class="btn-outline text-sm py-2">Log Out</button>
                         </form>
                     {% else %}
-                        <a href="{% url 'core:process_candidate' %}" class="text-sm font-medium text-slate-600 hover:text-brand-600 transition-colors">For Teachers</a>
-                        <a href="{% url 'core:process_school' %}" class="text-sm font-medium text-slate-600 hover:text-brand-600 transition-colors">For Schools</a>
+                        <a href="{% url 'core:candidate_process' %}" class="text-sm font-medium text-slate-600 hover:text-brand-600 transition-colors">For Teachers</a>
+                        <a href="{% url 'core:school_process' %}" class="text-sm font-medium text-slate-600 hover:text-brand-600 transition-colors">For Schools</a>
                         <div class="h-6 w-px bg-slate-300 mx-2"></div>
                         <a href="{% url 'core:login' %}" class="text-sm font-medium text-slate-800 hover:text-brand-600 transition-colors">Log In</a>
                         <a href="{% url 'core:candidate_signup' %}" class="btn-primary text-sm py-2">Sign Up</a>
@@ -181,7 +181,7 @@
             <p>&copy; 2026 Teach Connect. All rights reserved.</p>
             <div class="mt-4 flex justify-center space-x-6">
                 <a href="{% url 'core:terms' %}" class="hover:text-brand-600 transition-colors">Terms of Service</a>
-                <a href="{% url 'core:refund' %}" class="hover:text-brand-600 transition-colors">Refund Policy</a>
+                <a href="{% url 'core:refund_policy' %}" class="hover:text-brand-600 transition-colors">Refund Policy</a>
                 <a href="mailto:support@teachconnect.in" class="hover:text-brand-600 transition-colors">Contact Support</a>
             </div>
         </div>
