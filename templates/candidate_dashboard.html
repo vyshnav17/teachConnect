@@ -1,65 +1,61 @@
 {% extends "base.html" %}
 
-{% block title %}Educator Terminal{% endblock %}
+{% block title %}Teacher Dashboard | Teach Connect{% endblock %}
 
 {% block content %}
-<section class="min-h-screen py-10 sm:py-16 relative overflow-hidden">
-    <!-- Ambient Background -->
-    <div class="absolute top-1/4 -left-20 w-96 h-96 bg-neon-cyan/5 rounded-full blur-[120px] pointer-events-none mix-blend-screen"></div>
-
-    <div class="mx-auto max-w-6xl px-4 sm:px-6 relative z-10">
+<section class="min-h-screen py-10 bg-slate-50">
+    <div class="mx-auto max-w-6xl px-4 sm:px-6">
         
         <!-- Header Section -->
-        <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-6 glass-panel rounded-2xl p-6 sm:p-8 mb-10 border-t-neon-cyan/30">
+        <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-6 clean-card p-6 sm:p-8 mb-8 border-t-4 border-t-brand-500">
             <div>
-                <span class="inline-flex items-center gap-2 rounded-full border border-neon-cyan/20 bg-neon-cyan/10 px-3 py-1.5 text-[10px] font-mono tracking-widest text-neon-cyan">
-                    <span class="h-1.5 w-1.5 rounded-full bg-neon-cyan shadow-[0_0_8px_#00f2fe] animate-pulse"></span>
-                    TERMINAL // EDUCATOR
+                <span class="inline-flex items-center gap-1.5 rounded-full bg-blue-50 px-3 py-1 text-xs font-semibold text-brand-700">
+                    <span class="h-2 w-2 rounded-full bg-brand-500"></span>
+                    Teacher Profile
                 </span>
-                <h1 class="text-3xl font-heading font-bold text-white mt-3">Welcome, {{ candidate.full_name }}</h1>
-                <p class="text-xs font-mono text-slate-500 mt-2">Manage coordinates, track requests, monitor sync status</p>
+                <h1 class="text-3xl font-bold heading-font text-slate-900 mt-3">Welcome, {{ candidate.full_name }}</h1>
+                <p class="text-sm text-slate-500 mt-1">Manage your profile, update your resume, and track interview requests.</p>
             </div>
-            <a href="mailto:support@teachconnect.in" class="btn-outline px-6 py-3 rounded-xl text-sm font-medium flex items-center gap-2">
-                <svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
-                Contact Command
+            <a href="mailto:support@teachconnect.in" class="btn-outline px-5 py-2.5 text-sm">
+                Contact Support
             </a>
         </div>
 
         <!-- Placement Journey Progress -->
-        <div class="glass-panel rounded-2xl p-6 sm:p-8 mb-10">
-            <h2 class="text-sm font-mono tracking-widest text-white uppercase mb-8">// Protocol Status</h2>
+        <div class="clean-card p-6 sm:p-8 mb-8">
+            <h2 class="text-lg font-bold text-slate-800 mb-6 border-b border-slate-100 pb-4">Your Journey</h2>
             
             <div class="relative flex flex-col md:flex-row justify-between items-center gap-8 md:gap-0">
                 <!-- Connection Line -->
-                <div class="absolute hidden md:block top-5 left-[16%] right-[16%] h-px bg-white/10 z-0"></div>
+                <div class="absolute hidden md:block top-5 left-[16%] right-[16%] h-0.5 bg-slate-200 z-0"></div>
 
                 <!-- Step 1 -->
                 <div class="relative z-10 flex flex-col items-center text-center md:flex-1">
-                    <span class="flex h-10 w-10 items-center justify-center rounded-full bg-neon-cyan border border-neon-cyan/50 text-dark-900 font-bold text-sm shadow-[0_0_15px_rgba(0,242,254,0.3)]">✓</span>
-                    <h3 class="mt-4 text-xs font-bold text-white uppercase tracking-wider">Node Created</h3>
-                    <p class="text-[10px] font-mono text-slate-500 mt-1">Data synced & encrypted</p>
+                    <span class="flex h-10 w-10 items-center justify-center rounded-full bg-brand-500 text-white font-bold text-sm shadow-md">✓</span>
+                    <h3 class="mt-4 text-sm font-bold text-slate-900">Profile Created</h3>
+                    <p class="text-xs text-slate-500 mt-1 max-w-[150px]">Your information is securely stored.</p>
                 </div>
 
                 <!-- Step 2 -->
                 <div class="relative z-10 flex flex-col items-center text-center md:flex-1">
                     {% if candidate.status == 'interviewed' or candidate.status == 'placed' %}
-                        <span class="flex h-10 w-10 items-center justify-center rounded-full bg-neon-cyan border border-neon-cyan/50 text-dark-900 font-bold text-sm shadow-[0_0_15px_rgba(0,242,254,0.3)]">✓</span>
+                        <span class="flex h-10 w-10 items-center justify-center rounded-full bg-brand-500 text-white font-bold text-sm shadow-md">✓</span>
                     {% else %}
-                        <span class="flex h-10 w-10 items-center justify-center rounded-full bg-dark-800 border border-white/20 text-slate-400 font-bold text-sm">2</span>
+                        <span class="flex h-10 w-10 items-center justify-center rounded-full bg-white border-2 border-slate-300 text-slate-500 font-bold text-sm">2</span>
                     {% endif %}
-                    <h3 class="mt-4 text-xs font-bold text-white uppercase tracking-wider">Interview Protocol</h3>
-                    <p class="text-[10px] font-mono text-slate-500 mt-1">Awaiting digital handshake</p>
+                    <h3 class="mt-4 text-sm font-bold text-slate-900">Interview Stage</h3>
+                    <p class="text-xs text-slate-500 mt-1 max-w-[150px]">Waiting for a school to request a meeting.</p>
                 </div>
 
                 <!-- Step 3 -->
                 <div class="relative z-10 flex flex-col items-center text-center md:flex-1">
                     {% if candidate.status == 'placed' %}
-                        <span class="flex h-10 w-10 items-center justify-center rounded-full bg-neon-cyan border border-neon-cyan/50 text-dark-900 font-bold text-sm shadow-[0_0_15px_rgba(0,242,254,0.3)]">✓</span>
+                        <span class="flex h-10 w-10 items-center justify-center rounded-full bg-brand-500 text-white font-bold text-sm shadow-md">✓</span>
                     {% else %}
-                        <span class="flex h-10 w-10 items-center justify-center rounded-full bg-dark-800 border border-white/20 text-slate-400 font-bold text-sm">3</span>
+                        <span class="flex h-10 w-10 items-center justify-center rounded-full bg-white border-2 border-slate-300 text-slate-500 font-bold text-sm">3</span>
                     {% endif %}
-                    <h3 class="mt-4 text-xs font-bold text-white uppercase tracking-wider">Placement</h3>
-                    <p class="text-[10px] font-mono text-slate-500 mt-1">Awaiting offer data</p>
+                    <h3 class="mt-4 text-sm font-bold text-slate-900">Placement</h3>
+                    <p class="text-xs text-slate-500 mt-1 max-w-[150px]">Review and accept your offer letter.</p>
                 </div>
             </div>
         </div>
@@ -69,66 +65,66 @@
             
             <!-- Left Sidebar: Profile Card -->
             <div class="lg:col-span-1 space-y-6">
-                <div class="glass-panel rounded-2xl p-6 sm:p-8 sticky top-24">
-                    <h3 class="text-xs font-mono text-neon-cyan uppercase tracking-widest mb-6">// Base Metrics</h3>
+                <div class="clean-card p-6 sm:p-8">
+                    <h3 class="text-lg font-bold text-slate-800 mb-6 border-b border-slate-100 pb-4">Profile Details</h3>
                     
-                    <div class="space-y-6">
-                        <div class="border-b border-white/5 pb-4">
-                            <p class="text-[10px] font-mono text-slate-500 uppercase tracking-widest">Specialization</p>
-                            <p class="text-sm font-bold text-white mt-1">{{ candidate.get_subject_specialization_display }}</p>
+                    <div class="space-y-5">
+                        <div>
+                            <p class="text-xs font-semibold text-slate-500 uppercase tracking-wider">Subject Specialization</p>
+                            <p class="text-base font-medium text-slate-900 mt-1">{{ candidate.get_subject_specialization_display }}</p>
                         </div>
 
-                        <div class="border-b border-white/5 pb-4">
-                            <p class="text-[10px] font-mono text-slate-500 uppercase tracking-widest">Experience Index</p>
-                            <p class="text-sm font-bold text-white mt-1">{{ candidate.years_of_experience }} Cycle{{ candidate.years_of_experience|pluralize }}</p>
+                        <div>
+                            <p class="text-xs font-semibold text-slate-500 uppercase tracking-wider">Experience</p>
+                            <p class="text-base font-medium text-slate-900 mt-1">{{ candidate.years_of_experience }} Year{{ candidate.years_of_experience|pluralize }}</p>
                         </div>
 
-                        <div class="border-b border-white/5 pb-4">
-                            <p class="text-[10px] font-mono text-slate-500 uppercase tracking-widest">Core Training</p>
-                            <p class="text-sm font-bold text-white mt-1">{{ candidate.qualification|default:"Null" }}</p>
+                        <div>
+                            <p class="text-xs font-semibold text-slate-500 uppercase tracking-wider">Qualification</p>
+                            <p class="text-base font-medium text-slate-900 mt-1">{{ candidate.qualification|default:"Not specified" }}</p>
                         </div>
 
-                        <div class="border-b border-white/5 pb-6">
-                            <p class="text-[10px] font-mono text-slate-500 uppercase tracking-widest mb-3">Data payload (CV)</p>
+                        <div class="pt-4 border-t border-slate-100">
+                            <p class="text-xs font-semibold text-slate-500 uppercase tracking-wider mb-3">Resume Document</p>
                             {% if candidate.resume %}
-                                <a href="{{ candidate.resume.url }}" download class="inline-flex items-center gap-2 text-[11px] font-mono text-slate-300 hover:text-white transition-colors bg-dark-800 px-3 py-1.5 rounded border border-white/10">
-                                    <svg class="h-3 w-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
-                                    Extract Local
+                                <a href="{{ candidate.resume.url }}" download class="inline-flex items-center gap-2 text-sm text-brand-600 hover:text-brand-800 font-medium">
+                                    <svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
+                                    Download Current Resume
                                 </a>
                             {% else %}
-                                <p class="text-xs font-mono text-neon-pink">Warning: Missing CV Payload</p>
+                                <p class="text-sm text-amber-600 font-medium">No resume uploaded yet.</p>
                             {% endif %}
                             
-                            <div class="mt-3">
+                            <div class="mt-2">
                                 {% if candidate.anonymized_resume %}
-                                    <span class="inline-flex items-center gap-2 text-[10px] font-mono text-neon-cyan border border-neon-cyan/20 bg-neon-cyan/5 px-2 py-1 rounded">
-                                        [CRYPTOGRAPHIC_VERIFIED]
+                                    <span class="inline-flex items-center gap-1.5 text-xs font-medium text-emerald-700 bg-emerald-50 px-2.5 py-1 rounded">
+                                        ✓ Verified & Anonymized for Schools
                                     </span>
                                 {% else %}
-                                    <p class="text-[10px] font-mono text-neon-purple mt-1 flex items-center gap-1">
-                                        <span class="h-1.5 w-1.5 rounded-full bg-neon-purple animate-pulse"></span>
-                                        PROCESSING_ENCRYPTION
+                                    <p class="text-xs text-amber-600 mt-1 flex items-center gap-1.5 bg-amber-50 px-2.5 py-1 rounded w-fit">
+                                        <span class="h-1.5 w-1.5 rounded-full bg-amber-500 animate-pulse"></span>
+                                        Processing for security...
                                     </p>
                                 {% endif %}
                             </div>
 
-                            <form action="{% url 'core:update_resume' %}" method="post" enctype="multipart/form-data" class="mt-5 pt-5 border-t border-white/5 space-y-3">
+                            <form action="{% url 'core:update_resume' %}" method="post" enctype="multipart/form-data" class="mt-4 space-y-3">
                                 {% csrf_token %}
-                                <label class="block text-[10px] font-mono text-slate-500 uppercase tracking-widest">Update Data Payload</label>
-                                <div class="flex flex-col gap-3">
-                                    <input type="file" name="resume" class="text-xs font-mono text-slate-400 file:mr-3 file:py-1.5 file:px-3 file:rounded file:border-0 file:text-[10px] file:font-mono file:bg-dark-800 file:text-white file:border file:border-white/10 hover:file:bg-dark-700 w-full" required>
-                                    <button type="submit" class="btn-outline text-[11px] font-mono py-2 rounded">
-                                        EXECUTE_UPLOAD
+                                <label class="block text-xs text-slate-500">Upload New Resume (PDF)</label>
+                                <div class="flex flex-col gap-2">
+                                    <input type="file" name="resume" class="text-sm text-slate-600 file:mr-4 file:py-2 file:px-4 file:rounded-md file:border-0 file:text-sm file:font-semibold file:bg-brand-50 file:text-brand-700 hover:file:bg-brand-100 w-full" required>
+                                    <button type="submit" class="btn-outline text-sm py-1.5">
+                                        Update Document
                                     </button>
                                 </div>
                             </form>
                         </div>
 
-                        <div>
-                            <p class="text-[10px] font-mono text-slate-500 uppercase tracking-widest mb-2">Comms Line</p>
-                            <div class="space-y-1 text-xs font-mono">
-                                <p class="text-slate-300">{{ candidate.phone_number }}</p>
-                                <p class="text-slate-300 truncate">{{ candidate.email }}</p>
+                        <div class="pt-4 border-t border-slate-100">
+                            <p class="text-xs font-semibold text-slate-500 uppercase tracking-wider mb-2">Contact Information</p>
+                            <div class="space-y-1 text-sm text-slate-700">
+                                <p>{{ candidate.phone_number }}</p>
+                                <p class="truncate">{{ candidate.email }}</p>
                             </div>
                         </div>
                     </div>
@@ -139,55 +135,53 @@
             <div class="lg:col-span-2 space-y-8">
                 
                 <!-- Mandatory Salary Agreement Policy Banner -->
-                <div class="glass-panel bg-neon-cyan/5 rounded-2xl p-6 border-l-2 border-l-neon-cyan border-white/5 shadow-lg">
-                    <div class="flex items-start gap-4">
-                        <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-dark-800 border border-neon-cyan/20 text-neon-cyan">
-                            <svg class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/></svg>
-                        </span>
-                        <div>
-                            <h3 class="text-sm font-mono text-white tracking-widest uppercase mb-1">Network Policy Directive</h3>
-                            <p class="text-xs text-slate-400 leading-relaxed font-mono">
-                                Post successful algorithmic match and placement via Teach Connect, executing a transfer of <strong class="text-white">50% of month 1 base credits</strong> to network administration is a mandatory protocol.
-                            </p>
-                        </div>
+                <div class="bg-blue-50 rounded-xl p-6 border border-blue-100 flex items-start gap-4">
+                    <div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-blue-100 text-brand-600">
+                        <svg class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                    </div>
+                    <div>
+                        <h3 class="text-base font-bold text-slate-900 mb-1">Important Placement Policy</h3>
+                        <p class="text-sm text-slate-600 leading-relaxed">
+                            Please note that upon successful placement through Teach Connect, a standard fee of <strong>50% of your first month's base salary</strong> is required as part of our service agreement.
+                        </p>
                     </div>
                 </div>
 
                 <!-- Activation Status Card -->
                 {% if candidate.payment_status %}
-                <div class="glass-panel rounded-2xl p-6 sm:p-8 border-t-2 border-t-neon-cyan shadow-[0_4px_30px_rgba(0,242,254,0.05)]">
+                <div class="clean-card p-6 sm:p-8 border-t-4 border-t-emerald-500">
                     <div class="flex items-start gap-4">
                         <div class="flex-1">
-                            <h3 class="text-lg font-heading font-bold text-white">Node Broadcast: Active</h3>
-                            <p class="text-sm text-slate-400 mt-2 font-light">Transaction verified. Your visual data and encrypted parameters are actively broadcasting across the school network matrix. Stand by for handshake requests.</p>
+                            <h3 class="text-xl font-bold text-slate-900">Profile is Active</h3>
+                            <p class="text-sm text-slate-500 mt-2">Your registration is complete. Your profile and demo video are now visible to schools on the platform. Keep an eye out for interview requests!</p>
                         </div>
                     </div>
                 </div>
                 {% else %}
                     {% if candidate.payment_screenshot %}
                     <!-- Verification Pending -->
-                    <div class="glass-panel rounded-2xl p-6 sm:p-8 border-t-2 border-t-neon-purple shadow-[0_4px_30px_rgba(142,45,226,0.05)]">
+                    <div class="clean-card p-6 sm:p-8 border-t-4 border-t-amber-500">
                         <div class="flex items-start gap-4">
                             <div>
-                                <h3 class="text-lg font-heading font-bold text-white">Transaction Verifying</h3>
-                                <p class="text-sm text-slate-400 mt-2 font-light">Network admins are parsing the transaction receipt. Broadcast will initialize within 24 standard hours.</p>
+                                <h3 class="text-xl font-bold text-slate-900">Payment Verification Pending</h3>
+                                <p class="text-sm text-slate-500 mt-2">Our team is reviewing your payment receipt. Your profile will become visible to schools within 24 hours once verified.</p>
                             </div>
                         </div>
 
-                        <div class="mt-6 pt-6 border-t border-white/5 flex flex-col md:flex-row gap-6 items-center">
+                        <div class="mt-6 pt-6 border-t border-slate-100 flex flex-col md:flex-row gap-6 items-center">
                             <div class="w-full md:w-1/2">
-                                <span class="block text-[10px] font-mono text-slate-500 uppercase tracking-widest mb-2">Ingested Visual Data</span>
-                                <div class="rounded-xl overflow-hidden border border-white/10 bg-dark-900 flex items-center justify-center p-2 h-40">
-                                    <img src="{{ candidate.payment_screenshot.url }}" class="object-contain h-full w-full opacity-70 mix-blend-screen" alt="Payment Screenshot">
+                                <span class="block text-xs font-semibold text-slate-500 uppercase mb-2">Uploaded Receipt</span>
+                                <div class="rounded-lg overflow-hidden border border-slate-200 bg-slate-50 flex items-center justify-center p-2 h-40">
+                                    <img src="{{ candidate.payment_screenshot.url }}" class="object-contain h-full w-full" alt="Payment Screenshot">
                                 </div>
                             </div>
                             <div class="w-full md:w-1/2">
-                                <span class="block text-[10px] font-mono text-slate-500 uppercase tracking-widest mb-2">Overwrite Data?</span>
+                                <span class="block text-xs font-semibold text-slate-500 uppercase mb-2">Need to re-upload?</span>
                                 <form action="{% url 'core:upload_payment' %}" method="post" enctype="multipart/form-data" class="space-y-3">
                                     {% csrf_token %}
-                                    <input type="file" name="payment_screenshot" class="text-xs font-mono text-slate-400 file:mr-3 file:py-1.5 file:px-3 file:rounded file:border-0 file:text-[10px] file:font-mono file:bg-dark-800 file:text-white file:border file:border-white/10 hover:file:bg-dark-700 w-full" required>
-                                    <button type="submit" class="w-full btn-outline py-2.5 text-[11px] font-mono rounded">
-                                        EXECUTE_OVERWRITE
+                                    <input type="file" name="payment_screenshot" class="text-sm text-slate-600 file:mr-2 file:py-1.5 file:px-3 file:rounded-md file:border-0 file:text-xs file:font-semibold file:bg-slate-100 file:text-slate-700 hover:file:bg-slate-200 w-full" required>
+                                    <button type="submit" class="w-full btn-outline py-2 text-sm">
+                                        Upload New Receipt
                                     </button>
                                 </form>
                             </div>
@@ -195,46 +189,46 @@
                     </div>
                     {% else %}
                     <!-- Payment Required Flow -->
-                    <div class="glass-panel rounded-2xl p-6 sm:p-8 border-t-2 border-t-white/20">
-                        <div class="mb-8">
-                            <h3 class="text-lg font-heading font-bold text-white">Broadcast Key Required</h3>
-                            <p class="text-sm text-slate-400 mt-2 font-light">To inject your profile into the primary school network and enable interview routing, a standard network processing fee of <strong class="text-white font-mono">₹1,000</strong> is required.</p>
+                    <div class="clean-card p-6 sm:p-8 border-t-4 border-t-brand-500">
+                        <div class="mb-6">
+                            <h3 class="text-xl font-bold text-slate-900">Final Step: Activate Your Profile</h3>
+                            <p class="text-sm text-slate-500 mt-2">To make your profile visible to schools and enable interview scheduling, a one-time registration fee of <strong>₹1,000</strong> is required.</p>
                         </div>
 
-                        <div class="grid md:grid-cols-2 gap-8 items-center bg-dark-900/50 rounded-xl p-6 border border-white/5">
+                        <div class="grid md:grid-cols-2 gap-8 items-center bg-slate-50 rounded-xl p-6 border border-slate-100">
                             <!-- QR Scanner Column -->
                             <div class="flex flex-col items-center justify-center text-center">
-                                <div class="relative w-40 h-40 rounded-xl overflow-hidden bg-white shadow-[0_0_15px_rgba(255,255,255,0.1)] border border-white/20">
+                                <div class="w-40 h-40 rounded-xl overflow-hidden bg-white shadow-sm border border-slate-200 mb-3">
                                     {% load static %}
-                                    <img src="{% static 'images/payment_qr.png' %}" class="w-full h-full object-cover mix-blend-multiply" alt="UPI Payment QR Code">
+                                    <img src="{% static 'images/payment_qr.png' %}" class="w-full h-full object-cover" alt="UPI Payment QR Code">
                                 </div>
-                                <span class="text-[10px] font-mono text-neon-cyan uppercase tracking-widest mt-4 animate-pulse">› Optical Scan Required ‹</span>
+                                <span class="text-sm font-semibold text-slate-700">Scan to Pay via UPI</span>
                             </div>
 
                             <!-- UPI Details / Upload Column -->
                             <div class="space-y-4">
-                                <div class="bg-dark-800 rounded-lg p-3 border border-white/5 flex items-center justify-between">
+                                <div class="bg-white rounded-lg p-3 border border-slate-200 flex items-center justify-between">
                                     <div>
-                                        <span class="block text-[9px] font-mono text-slate-500 uppercase">Target Node (UPI)</span>
-                                        <span class="text-sm font-mono text-white select-all">teachconnect@icici</span>
+                                        <span class="block text-xs text-slate-500">UPI ID</span>
+                                        <span class="text-sm font-medium text-slate-900 select-all">teachconnect@icici</span>
                                     </div>
-                                    <button onclick="navigator.clipboard.writeText('teachconnect@icici'); alert('Coordinates copied.');" type="button"
-                                            class="text-[10px] font-mono text-slate-300 hover:text-white bg-white/5 hover:bg-white/10 px-2 py-1 rounded border border-white/10 transition">
-                                        [COPY]
+                                    <button onclick="navigator.clipboard.writeText('teachconnect@icici'); alert('UPI ID copied to clipboard!');" type="button"
+                                            class="text-xs text-brand-600 hover:text-brand-800 font-medium bg-brand-50 hover:bg-brand-100 px-3 py-1.5 rounded-md transition">
+                                        Copy
                                     </button>
                                 </div>
 
-                                <div class="bg-dark-800 rounded-lg p-3 border border-white/5">
-                                    <span class="block text-[9px] font-mono text-slate-500 uppercase">Credit Transfer</span>
-                                    <span class="text-lg font-mono text-white">₹1,000.00 <span class="text-[10px] text-slate-500 ml-1">// flat</span></span>
+                                <div class="bg-white rounded-lg p-3 border border-slate-200">
+                                    <span class="block text-xs text-slate-500">Amount to Pay</span>
+                                    <span class="text-lg font-bold text-slate-900">₹1,000.00</span>
                                 </div>
 
                                 <form action="{% url 'core:upload_payment' %}" method="post" enctype="multipart/form-data" class="space-y-3 pt-2">
                                     {% csrf_token %}
-                                    <label class="block text-[9px] font-mono text-slate-500 uppercase">Upload Verification Hash (Receipt)</label>
-                                    <input type="file" name="payment_screenshot" class="text-xs font-mono text-slate-400 file:mr-3 file:py-1.5 file:px-3 file:rounded file:border-0 file:text-[10px] file:font-mono file:bg-dark-700 file:text-white hover:file:bg-dark-600 w-full" required>
-                                    <button type="submit" class="w-full btn-neon py-3 text-xs font-bold rounded-xl flex items-center justify-center gap-2">
-                                        TRANSMIT DATA <svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12"/></svg>
+                                    <label class="block text-xs font-medium text-slate-700">Upload Payment Screenshot</label>
+                                    <input type="file" name="payment_screenshot" class="text-sm text-slate-600 file:mr-2 file:py-1.5 file:px-3 file:rounded-md file:border-0 file:text-xs file:font-semibold file:bg-brand-50 file:text-brand-700 hover:file:bg-brand-100 w-full" required>
+                                    <button type="submit" class="w-full btn-primary py-2.5 text-sm flex items-center justify-center gap-2">
+                                        Submit Receipt <svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
                                     </button>
                                 </form>
                             </div>
@@ -244,57 +238,63 @@
                 {% endif %}
 
                 <!-- Interviews Section -->
-                <div class="glass-panel rounded-2xl p-6 sm:p-8">
-                    <h3 class="text-sm font-mono tracking-widest text-white uppercase mb-6">// Active Handshakes</h3>
+                <div class="clean-card p-6 sm:p-8">
+                    <h3 class="text-lg font-bold text-slate-800 mb-6 border-b border-slate-100 pb-4">Interview Requests</h3>
                     {% if interviews %}
                         <div class="space-y-4">
                             {% for interview in interviews %}
-                            <div class="rounded-xl p-4 border border-white/5 bg-dark-900/50 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 {% if interview.status == 'scheduled' %}border-l-2 border-l-neon-cyan{% endif %}">
+                            <div class="rounded-xl p-5 border border-slate-200 bg-white shadow-sm flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 {% if interview.status == 'scheduled' %}border-l-4 border-l-brand-500{% endif %}">
                                 <div>
-                                    <h4 class="font-heading font-bold text-white">{{ interview.school.school_name }}</h4>
+                                    <h4 class="font-bold text-slate-900 text-lg">{{ interview.school.school_name }}</h4>
                                     {% if interview.status == 'scheduled' %}
-                                        <p class="text-[10px] font-mono text-neon-cyan mt-1 uppercase tracking-widest">Link Established</p>
-                                        <p class="text-xs font-mono text-slate-400 mt-2">› {{ interview.scheduled_time|date:"d M Y @ H:i" }}</p>
+                                        <p class="text-xs font-semibold text-emerald-600 mt-1 uppercase tracking-wide">Interview Scheduled</p>
+                                        <p class="text-sm text-slate-600 mt-1 flex items-center gap-1.5">
+                                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
+                                            {{ interview.scheduled_time|date:"F j, Y @ g:i A" }}
+                                        </p>
                                     {% else %}
-                                        <p class="text-[10px] font-mono text-slate-500 mt-2">Generating secure link...</p>
+                                        <p class="text-sm text-slate-500 mt-1 flex items-center gap-1.5">
+                                            <span class="w-2 h-2 rounded-full bg-amber-400"></span> Pending scheduling link
+                                        </p>
                                     {% endif %}
                                 </div>
                                 {% if interview.status == 'scheduled' %}
-                                    <a href="{{ interview.meeting_link }}" target="_blank" rel="noopener noreferrer" class="btn-outline text-[11px] font-mono px-4 py-2 rounded flex items-center gap-2 shrink-0">
-                                        <span class="w-1.5 h-1.5 rounded-full bg-neon-cyan animate-pulse"></span>
-                                        CONNECT_STREAM
+                                    <a href="{{ interview.meeting_link }}" target="_blank" rel="noopener noreferrer" class="btn-primary text-sm px-5 py-2.5 shrink-0 flex items-center gap-2">
+                                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z"/></svg>
+                                        Join Meeting
                                     </a>
                                 {% endif %}
                             </div>
                             {% endfor %}
                         </div>
                     {% else %}
-                        <div class="text-center py-10 bg-dark-900/30 rounded-lg border border-white/5 border-dashed">
-                            <p class="text-slate-500 text-xs font-mono">No handshake requests detected.</p>
+                        <div class="text-center py-8 bg-slate-50 rounded-lg border border-slate-200 border-dashed">
+                            <p class="text-slate-500 text-sm">You haven't received any interview requests yet.</p>
                         </div>
                     {% endif %}
                 </div>
 
                 <!-- Offer Letters Section -->
-                <div class="glass-panel rounded-2xl p-6 sm:p-8">
-                    <h3 class="text-sm font-mono tracking-widest text-white uppercase mb-6">// Contract Data</h3>
+                <div class="clean-card p-6 sm:p-8">
+                    <h3 class="text-lg font-bold text-slate-800 mb-6 border-b border-slate-100 pb-4">Offer Letters</h3>
                     {% if offers %}
                         <div class="space-y-4">
                             {% for offer in offers %}
-                            <div class="rounded-xl p-4 border border-white/5 bg-dark-900/50 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 border-l-2 border-l-neon-purple">
+                            <div class="rounded-xl p-5 border border-slate-200 bg-white shadow-sm flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 border-l-4 border-l-emerald-500">
                                 <div>
-                                    <h4 class="font-heading font-bold text-white">{{ offer.school.school_name }}</h4>
-                                    <p class="text-xs font-mono text-slate-400 mt-2">› Received: {{ offer.uploaded_at|date:"d M Y" }}</p>
+                                    <h4 class="font-bold text-slate-900 text-lg">{{ offer.school.school_name }}</h4>
+                                    <p class="text-sm text-slate-500 mt-1">Received on: {{ offer.uploaded_at|date:"F j, Y" }}</p>
                                 </div>
-                                <a href="{{ offer.letter_file.url }}" download class="btn-outline text-[11px] font-mono px-4 py-2 rounded border-neon-purple/50 text-neon-purple hover:bg-neon-purple/10 shrink-0">
-                                    DECRYPT_FILE
+                                <a href="{{ offer.letter_file.url }}" download class="btn-outline text-sm px-5 py-2.5 shrink-0 flex items-center gap-2 border-slate-300 text-slate-700 hover:bg-slate-50 hover:text-slate-900">
+                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+                                    Download Offer
                                 </a>
                             </div>
                             {% endfor %}
                         </div>
                     {% else %}
-                        <div class="text-center py-10 bg-dark-900/30 rounded-lg border border-white/5 border-dashed">
-                            <p class="text-slate-500 text-xs font-mono">No contract data received.</p>
+                        <div class="text-center py-8 bg-slate-50 rounded-lg border border-slate-200 border-dashed">
+                            <p class="text-slate-500 text-sm">No offer letters have been uploaded yet.</p>
                         </div>
                     {% endif %}
                 </div>

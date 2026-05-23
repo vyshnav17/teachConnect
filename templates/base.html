@@ -1,272 +1,191 @@
-{% load static %}
 <!DOCTYPE html>
-<html lang="en" class="scroll-smooth dark">
+<html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>{% block title %}Teach Connect{% endblock %} | AI-Driven Recruitment</title>
-    <meta name="description" content="Next-generation teacher placement platform.">
+    <title>{% block title %}Teach Connect{% endblock %}</title>
+    
+    <!-- Standard Google Fonts (Inter & Roboto) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+    
     <script src="https://cdn.tailwindcss.com"></script>
     <script>
         tailwind.config = {
-            darkMode: 'class',
             theme: {
                 extend: {
-                    colors: {
-                        dark: {
-                            950: '#050507',
-                            900: '#0a0a0e',
-                            800: '#121218',
-                            700: '#1b1b24',
-                            600: '#272732',
-                            500: '#3f3f50',
-                        },
-                        neon: {
-                            cyan: '#00f2fe',
-                            blue: '#4facfe',
-                            purple: '#8e2de2',
-                            fuchsia: '#d946ef',
-                            pink: '#ff0844',
-                        },
-                    },
                     fontFamily: {
-                        sans: ['Inter', 'system-ui', 'sans-serif'],
-                        heading: ['Space Grotesk', 'sans-serif'],
-                        mono: ['JetBrains Mono', 'monospace'],
+                        sans: ['Inter', 'sans-serif'],
+                        heading: ['Roboto', 'sans-serif'],
                     },
-                    backgroundImage: {
-                        'gradient-radial': 'radial-gradient(var(--tw-gradient-stops))',
-                        'gradient-conic': 'conic-gradient(from 180deg at 50% 50%, var(--tw-gradient-stops))',
-                    },
-                    animation: {
-                        'pulse-slow': 'pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite',
-                        'float': 'float 6s ease-in-out infinite',
-                    },
-                    keyframes: {
-                        float: {
-                            '0%, 100%': { transform: 'translateY(0)' },
-                            '50%': { transform: 'translateY(-20px)' },
+                    colors: {
+                        brand: {
+                            50: '#eff6ff',
+                            100: '#dbeafe',
+                            500: '#3b82f6',
+                            600: '#2563eb',
+                            700: '#1d4ed8',
+                            900: '#1e3a8a',
                         }
                     }
-                },
-            },
-        };
+                }
+            }
+        }
     </script>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+
     <style>
         body {
             font-family: 'Inter', sans-serif;
-            background-color: #050507;
-            color: #94a3b8;
-        }
-        .font-heading {
-            font-family: 'Space Grotesk', sans-serif;
-        }
-        .font-mono {
-            font-family: 'JetBrains Mono', monospace;
+            background-color: #f8fafc; /* slate-50 */
+            color: #334155; /* slate-700 */
         }
         
-        /* Modern Scrollbar */
-        ::-webkit-scrollbar {
-            width: 6px;
-            height: 6px;
-        }
-        ::-webkit-scrollbar-track {
-            background: #050507;
-        }
-        ::-webkit-scrollbar-thumb {
-            background: #272732;
-            border-radius: 9999px;
-        }
-        ::-webkit-scrollbar-thumb:hover {
-            background: #3f3f50;
+        .heading-font {
+            font-family: 'Roboto', sans-serif;
         }
 
-        /* Glassmorphism Panel */
-        .glass-panel {
-            background: rgba(18, 18, 24, 0.6);
-            backdrop-filter: blur(16px);
-            -webkit-backdrop-filter: blur(16px);
-            border: 1px solid rgba(255, 255, 255, 0.05);
-            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.5);
-        }
-        
-        /* Glowing Form Inputs */
-        .ai-input {
-            background: rgba(255, 255, 255, 0.03);
-            border: 1px solid rgba(255, 255, 255, 0.1);
-            color: #e2e8f0;
-            transition: all 0.3s ease;
-        }
-        .ai-input:focus {
-            background: rgba(0, 242, 254, 0.05);
-            border-color: rgba(0, 242, 254, 0.5);
-            box-shadow: 0 0 15px rgba(0, 242, 254, 0.1);
-            outline: none;
-        }
-        
-        /* Neon Buttons */
-        .btn-neon {
-            background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
-            color: #050507;
-            border: none;
-            position: relative;
-            z-index: 1;
-            transition: all 0.3s ease;
-        }
-        .btn-neon::before {
-            content: '';
-            position: absolute;
-            top: 0; left: 0; right: 0; bottom: 0;
-            border-radius: inherit;
-            background: linear-gradient(135deg, #00f2fe 0%, #4facfe 100%);
-            z-index: -1;
-            transition: opacity 0.3s ease;
-            opacity: 0;
-        }
-        .btn-neon:hover::before {
-            opacity: 1;
-        }
-        .btn-neon:hover {
-            box-shadow: 0 0 20px rgba(0, 242, 254, 0.4);
-            transform: translateY(-1px);
+        /* Clean Card Styling */
+        .clean-card {
+            background-color: white;
+            border-radius: 0.75rem;
+            box-shadow: 0 1px 3px 0 rgb(0 0 0 / 0.1), 0 1px 2px -1px rgb(0 0 0 / 0.1);
+            border: 1px solid #e2e8f0;
         }
 
-        /* Secondary Button */
+        /* Standard Primary Button */
+        .btn-primary {
+            background-color: #2563eb;
+            color: white;
+            padding: 0.5rem 1.25rem;
+            border-radius: 0.5rem;
+            font-weight: 500;
+            transition: all 0.2s ease-in-out;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .btn-primary:hover {
+            background-color: #1d4ed8;
+            box-shadow: 0 4px 6px -1px rgba(37, 99, 235, 0.2);
+        }
+
+        /* Standard Outline Button */
         .btn-outline {
-            background: transparent;
-            color: #e2e8f0;
-            border: 1px solid rgba(255, 255, 255, 0.2);
-            transition: all 0.3s ease;
+            background-color: transparent;
+            color: #2563eb;
+            border: 1px solid #2563eb;
+            padding: 0.5rem 1.25rem;
+            border-radius: 0.5rem;
+            font-weight: 500;
+            transition: all 0.2s ease-in-out;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
         }
         .btn-outline:hover {
-            border-color: rgba(255, 255, 255, 0.4);
-            background: rgba(255, 255, 255, 0.05);
+            background-color: #eff6ff;
         }
 
-        /* Ambient Glow effect for backgrounds */
-        .ambient-glow {
-            position: absolute;
-            width: 600px;
-            height: 600px;
-            background: radial-gradient(circle, rgba(79, 172, 254, 0.15) 0%, rgba(0, 0, 0, 0) 70%);
-            border-radius: 50%;
-            pointer-events: none;
-            z-index: 0;
+        /* Standard Form Inputs */
+        .form-input {
+            width: 100%;
+            border-radius: 0.5rem;
+            border: 1px solid #cbd5e1;
+            padding: 0.625rem 1rem;
+            font-size: 0.875rem;
+            color: #1e293b;
+            background-color: #fff;
+            transition: border-color 0.2s;
+        }
+        .form-input:focus {
+            outline: none;
+            border-color: #3b82f6;
+            box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
         }
     </style>
-    {% block extra_head %}{% endblock %}
 </head>
-<body class="bg-dark-950 text-slate-300 antialiased selection:bg-neon-cyan selection:text-dark-950 flex flex-col min-h-screen">
-    
-    <!-- Toast Messages -->
+<body class="min-h-screen flex flex-col antialiased">
+
+    <!-- Navigation -->
+    <nav class="bg-white border-b border-slate-200 sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <!-- Logo -->
+                <div class="flex-shrink-0 flex items-center">
+                    <a href="{% url 'core:index' %}" class="flex items-center gap-2 group">
+                        <div class="w-8 h-8 rounded bg-brand-600 text-white flex items-center justify-center font-bold text-lg heading-font">
+                            TC
+                        </div>
+                        <span class="font-bold heading-font text-xl text-slate-800">Teach Connect</span>
+                    </a>
+                </div>
+
+                <!-- Desktop Menu -->
+                <div class="hidden md:flex items-center space-x-6">
+                    {% if user.is_authenticated %}
+                        <span class="text-sm text-slate-500">Welcome, <strong class="text-slate-800">{{ user.username }}</strong></span>
+                        
+                        {% if hasattr_candidate %}
+                            <a href="{% url 'core:candidate_dashboard' %}" class="text-sm font-medium text-slate-600 hover:text-brand-600 transition-colors">Dashboard</a>
+                        {% elif hasattr_school %}
+                            <a href="{% url 'core:school_dashboard' %}" class="text-sm font-medium text-slate-600 hover:text-brand-600 transition-colors">Dashboard</a>
+                        {% endif %}
+                        
+                        <form method="post" action="{% url 'core:logout' %}" class="inline">
+                            {% csrf_token %}
+                            <button type="submit" class="btn-outline text-sm py-2">Log Out</button>
+                        </form>
+                    {% else %}
+                        <a href="{% url 'core:process_candidate' %}" class="text-sm font-medium text-slate-600 hover:text-brand-600 transition-colors">For Teachers</a>
+                        <a href="{% url 'core:process_school' %}" class="text-sm font-medium text-slate-600 hover:text-brand-600 transition-colors">For Schools</a>
+                        <div class="h-6 w-px bg-slate-300 mx-2"></div>
+                        <a href="{% url 'core:login' %}" class="text-sm font-medium text-slate-800 hover:text-brand-600 transition-colors">Log In</a>
+                        <a href="{% url 'core:candidate_signup' %}" class="btn-primary text-sm py-2">Sign Up</a>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Django Messages -->
     {% if messages %}
-    <div class="fixed top-4 right-4 z-50 flex flex-col gap-2 max-w-sm">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 w-full mt-6">
         {% for message in messages %}
-        <div class="rounded-xl px-4 py-3 text-xs font-mono shadow-2xl border glass-panel flex items-center gap-3 {% if message.tags == 'success' %}text-neon-cyan border-neon-cyan/30{% elif message.tags == 'error' %}text-neon-pink border-neon-pink/30{% else %}text-white border-white/20{% endif %}">
-            <span class="h-2 w-2 rounded-full {% if message.tags == 'success' %}bg-neon-cyan shadow-[0_0_8px_rgba(0,242,254,0.8)]{% elif message.tags == 'error' %}bg-neon-pink shadow-[0_0_8px_rgba(255,8,68,0.8)]{% else %}bg-white{% endif %} animate-pulse"></span>
-            {{ message }}
+        <div class="p-4 rounded-lg flex items-start gap-3 
+            {% if message.tags == 'error' %}bg-red-50 text-red-800 border border-red-200
+            {% elif message.tags == 'success' %}bg-emerald-50 text-emerald-800 border border-emerald-200
+            {% else %}bg-blue-50 text-blue-800 border border-blue-200{% endif %}">
+            <svg class="h-5 w-5 mt-0.5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                {% if message.tags == 'error' %}
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                {% else %}
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                {% endif %}
+            </svg>
+            <p class="text-sm font-medium">{{ message }}</p>
         </div>
         {% endfor %}
     </div>
     {% endif %}
 
-    <!-- Stealth Navigation -->
-    <header class="fixed top-0 inset-x-0 z-40 border-b border-white/5 glass-panel">
-        <nav class="mx-auto flex max-w-7xl items-center justify-between px-4 py-4 sm:px-6">
-            <a href="{% url 'core:home' %}" class="flex items-center gap-3 group">
-                <div class="relative flex h-8 w-8 items-center justify-center rounded bg-dark-800 border border-white/10 group-hover:border-neon-cyan/50 transition-colors">
-                    <span class="absolute inset-0 rounded bg-neon-cyan/20 blur-md opacity-0 group-hover:opacity-100 transition-opacity"></span>
-                    <span class="relative text-xs font-mono font-bold text-white group-hover:text-neon-cyan transition-colors">TC</span>
-                </div>
-                <span class="text-xl font-heading font-bold text-white tracking-tight">Teach<span class="text-neon-cyan">Connect</span></span>
-            </a>
-            
-            <div class="hidden items-center gap-8 md:flex">
-                <a href="{% url 'core:candidate_process' %}" class="text-sm font-medium text-slate-400 hover:text-white transition-colors">Candidate Protocol</a>
-                <a href="{% url 'core:school_process' %}" class="text-sm font-medium text-slate-400 hover:text-white transition-colors">School Protocol</a>
-                <a href="{% url 'core:home' %}#network" class="text-sm font-medium text-slate-400 hover:text-white transition-colors">Network Data</a>
-                
-                <div class="h-4 w-px bg-white/10"></div>
-                
-                {% if user.is_authenticated %}
-                    {% if user.school_profile %}
-                        <a href="{% url 'core:school_dashboard' %}" class="text-sm font-mono text-neon-cyan hover:text-white transition-colors">ACCESS_DASHBOARD</a>
-                    {% elif user.candidate_profile %}
-                        <a href="{% url 'core:candidate_dashboard' %}" class="text-sm font-mono text-neon-cyan hover:text-white transition-colors">ACCESS_DASHBOARD</a>
-                    {% endif %}
-                    <a href="{% url 'core:logout' %}" class="text-sm font-medium text-slate-400 hover:text-neon-pink transition-colors">
-                        Terminate Session
-                    </a>
-                {% else %}
-                    <a href="{% url 'core:login' %}" class="text-sm font-medium text-slate-400 hover:text-white transition-colors">Initialize Login</a>
-                    <a href="{% url 'core:candidate_signup' %}" class="text-sm font-medium text-slate-400 hover:text-white transition-colors">Teacher Sync</a>
-                    <a href="{% url 'core:school_signup' %}" class="btn-neon px-5 py-2 text-sm font-bold rounded-lg shadow-[0_0_15px_rgba(0,242,254,0.2)]">
-                        School Access
-                    </a>
-                {% endif %}
-            </div>
-            
-            <!-- Mobile Menu Placeholder -->
-            <div class="flex items-center gap-3 md:hidden">
-                {% if user.is_authenticated %}
-                    {% if user.school_profile %}
-                        <a href="{% url 'core:school_dashboard' %}" class="btn-neon px-3 py-1.5 text-xs font-bold rounded">Dashboard</a>
-                    {% else %}
-                        <a href="{% url 'core:candidate_dashboard' %}" class="btn-neon px-3 py-1.5 text-xs font-bold rounded">Dashboard</a>
-                    {% endif %}
-                {% else %}
-                    <a href="{% url 'core:login' %}" class="text-xs font-mono text-white">LOGIN</a>
-                    <a href="{% url 'core:school_signup' %}" class="btn-neon px-3 py-1.5 text-xs font-bold rounded">JOIN</a>
-                {% endif %}
-            </div>
-        </nav>
-    </header>
-
-    <main class="relative z-10 flex-1 pt-20">
-        {% block content %}{% endblock %}
+    <!-- Main Content Area -->
+    <main class="flex-grow">
+        {% block content %}
+        {% endblock %}
     </main>
 
-    <!-- Deep Footer -->
-    <footer class="border-t border-white/5 bg-dark-900 text-slate-400 relative z-20 mt-auto">
-        <div class="mx-auto max-w-7xl px-4 py-12 sm:px-6">
-            <div class="grid gap-8 md:grid-cols-4">
-                <div class="space-y-4 md:col-span-2">
-                    <a href="{% url 'core:home' %}" class="flex items-center gap-2">
-                        <span class="text-lg font-heading font-bold text-white tracking-tight">Teach<span class="text-neon-cyan">Connect</span></span>
-                    </a>
-                    <p class="text-xs font-mono leading-relaxed text-slate-500 max-w-sm">
-                        // INTELLIGENT MATCHING PROTOCOL<br>
-                        Connecting verified educators with premier institutions via algorithmic direct routing.
-                    </p>
-                </div>
-                <div>
-                    <h4 class="font-mono text-white text-[10px] uppercase tracking-widest mb-4 opacity-50">Comms Link</h4>
-                    <ul class="space-y-2 text-sm">
-                        <li><a href="tel:+917899858991" class="hover:text-neon-cyan transition-colors flex items-center gap-2"><span class="text-neon-cyan text-xs">›</span> +91 78998 58991</a></li>
-                        <li><span class="flex items-center gap-2"><span class="text-neon-cyan text-xs">›</span> Kozhikode, Kerala Node</span></li>
-                        <li><a href="#" class="hover:text-neon-cyan transition-colors flex items-center gap-2"><span class="text-neon-cyan text-xs">›</span> Instagram Relay</a></li>
-                    </ul>
-                </div>
-                <div>
-                    <h4 class="font-mono text-white text-[10px] uppercase tracking-widest mb-4 opacity-50">Legal Directives</h4>
-                    <ul class="space-y-2 text-sm">
-                        <li><a href="{% url 'core:terms' %}" class="hover:text-white transition-colors flex items-center gap-2"><span class="text-slate-600 text-xs">›</span> Terms of Service</a></li>
-                        <li><a href="{% url 'core:refund_policy' %}" class="hover:text-white transition-colors flex items-center gap-2"><span class="text-slate-600 text-xs">›</span> Refund Policy</a></li>
-                    </ul>
-                </div>
-            </div>
-            <div class="mt-12 border-t border-white/5 pt-8 text-center text-[10px] font-mono text-slate-600 flex flex-col sm:flex-row sm:justify-between gap-4">
-                <p>SYS.DATE: {% now "Y" %} © TEACH CONNECT. ALL RIGHTS RESERVED.</p>
-                <p class="flex justify-center gap-4">
-                    <span class="text-neon-cyan/50">SYSTEM_ONLINE</span>
-                </p>
+    <!-- Standard Footer -->
+    <footer class="bg-white border-t border-slate-200 py-10 mt-20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center text-sm text-slate-500">
+            <p>&copy; 2026 Teach Connect. All rights reserved.</p>
+            <div class="mt-4 flex justify-center space-x-6">
+                <a href="{% url 'core:terms' %}" class="hover:text-brand-600 transition-colors">Terms of Service</a>
+                <a href="{% url 'core:refund' %}" class="hover:text-brand-600 transition-colors">Refund Policy</a>
+                <a href="mailto:support@teachconnect.in" class="hover:text-brand-600 transition-colors">Contact Support</a>
             </div>
         </div>
     </footer>
 
-    {% block extra_js %}{% endblock %}
 </body>
 </html>
